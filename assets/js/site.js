@@ -34,7 +34,7 @@ F.addEventListener("cancel",function(e){e.preventDefault();shut(F)});F.addEventL
 
 /* menu and header */
 var sheet=$("#sheet"),burger=$(".burger"),head=$("header"),last=0,fly=null;
-function over(){var h=$(".hero"),o=!!h&&h.getBoundingClientRect().bottom>50&&!sheet.classList.contains("on");head.classList.toggle("over",o);$("meta[name=theme-color]").content=D.documentElement.dataset.theme==="light"&&!o?"#F2F6FC":"#070B16"}
+function over(){var h=$(".hero,.plushero"),o=!!h&&h.getBoundingClientRect().bottom>50&&!sheet.classList.contains("on");head.classList.toggle("over",o);$("meta[name=theme-color]").content=D.documentElement.dataset.theme==="light"&&!o?"#F2F6FC":"#070B16"}
 function setSheet(o){sheet.classList.toggle("on",o);over();burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Menu");D.body.classList.toggle("locked",o||F.open)}
 burger.onclick=function(){setSheet(!sheet.classList.contains("on"))};
 addEventListener("scroll",function(){var y=scrollY,d=y-last;head.classList.toggle("solid",y>80);over();if(y<80)head.classList.remove("away");else if(Math.abs(d)>4)head.classList.toggle("away",d>0&&!sheet.classList.contains("on"));last=y;if(fly)fly()},{passive:true});
@@ -92,6 +92,14 @@ function filters(m){var f=$("[data-filter]",m);if(!f)return;var all=$$("[data-h]
   $$(".az a",m).forEach(function(b){b.onclick=function(e){var t=$(b.getAttribute("href"),m);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}});
   tabs.forEach(function(b){b.onclick=function(){kind=b.dataset.t;tabs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     var o=kind==="top"?first.slice().sort(function(a,c){return c.dataset.v-a.dataset.v}):first;if(grid)o.forEach(function(x){grid.appendChild(x)});run()}});run()}
+
+/* Latest Talks+: monthly or yearly. The price counts to the new number, and the choice follows you to the sign-up page. */
+function plans(m){var boxes=$$("[data-join]",m);if(!boxes.length)return;var keep=null;try{keep=sessionStorage.getItem("lt-plan")}catch(x){}
+  boxes.forEach(function(b){var p=$(".price b",b),note=$(".pnote",b),go=$("span[data-go]",b),rs=$$(".switch input",b),now=0,run=0;
+    function show(r,quick){var to=+r.dataset.m,from=now||to,t0=performance.now(),me=++run,put=function(v){p.textContent="$"+v.toFixed(2)};now=to;note.textContent=r.dataset.note;go.textContent=r.dataset.go;
+      if(quick||calm){put(to);return}(function f(t){if(me!==run)return;var k=Math.min(1,Math.max(0,(t-t0)/420));put(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+    rs.forEach(function(r){if(keep)r.checked=r.value===keep;r.addEventListener("change",function(){show(r);try{sessionStorage.setItem("lt-plan",r.value)}catch(x){}})});
+    var c=rs.filter(function(r){return r.checked})[0]||rs[1];c.checked=true;show(c,true)})}
 
 /* ad spots: picking one fills in the form */
 function spots(m){var bs=$$("[data-spot]",m);if(!bs.length)return;var sel=$("[name=Spot]",m);
@@ -157,7 +165,7 @@ function opening(){if(calm||scrollY>10||location.hash.length>2)return;try{if(ses
 function mount(){var m=$("main");over();if(live)live.abort();live=new AbortController();timers.forEach(clearInterval);timers=[];
   if(file&&!B)$$("a[href]").forEach(function(a){var h=a.getAttribute("href"),p=h.split("#");if(/^\.\.?\//.test(h)&&/\/$/.test(p[0]))a.setAttribute("href",p[0]+"index.html"+(p[1]?"#"+p[1]:""))});
   var here=D.body.dataset.page;$$("nav a,.sheet a").forEach(function(a){if(a.dataset.p===here)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  forms(m);rows(m);most($("#most",m));most($("#sponsors",m));filters(m);spots(m);hero(m);plane(m);if($("#reel",m))opening();
+  forms(m);rows(m);most($("#most",m));most($("#sponsors",m));filters(m);spots(m);plans(m);hero(m);plane(m);if($("#reel",m))opening();
   var s=$("#stage",m);if(s&&s.dataset.id&&/#play$/.test(location.hash)&&hosted)play(s.dataset.id)}
 window.LT={mount:mount,close:function(){setSheet(false);if(F.open)F.close()}};
 if(!B)mount();
