@@ -25,7 +25,7 @@ function pick(k){kind=k;ft.forEach(function(b){b.setAttribute("aria-pressed",b.d
 ft.forEach(function(b){b.onclick=function(){pick(b.dataset.t);F.scrollTop=0}});
 function list(){var w=words(q.value),r=EPS.filter(function(e){return(kind==="plus"?e.x:kind==="special"?!e.x&&!e.n:true)&&match((e.g+" "+e.t+" "+(e.n?"episode "+e.n:"")).toLowerCase(),w)});
   if(kind==="top")r.sort(function(a,b){return b.w-a.w});
-  $("#count").textContent=r.length?r.length+(r.length===1?" episode":" episodes"):kind!=="new"?"Nothing matches that here. Try Newest to search every episode.":"Nothing matches that. Try a guest's last name or one word, like Purim.";
+  $("#count").textContent=r.length?"":kind!=="new"?"Nothing matches that here. Try Newest to search every episode.":"Nothing matches that. Try a guest's last name or one word, like Purim.";
   $("#grid").innerHTML=r.map(card).join("")}
 q.addEventListener("input",list);
 function browse(){setSheet(false);q.value="";pick("new");if(!F.open){F.classList.add("fresh");F.showModal()}F.scrollTop=0;q.focus();D.body.classList.add("locked")}
@@ -121,7 +121,7 @@ function hero(m){var box=$("#reel",m);if(!box)return;var C=JSON.parse(box.datase
   h.addEventListener("click",function(e){if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true)}
 
 /* the plane: first pull back from the screen, then slide along the row, resting at each seat */
-function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cab=$("#cabin",m),row=$("#seats",m),seats=$$(".seat",m),v=$("#reel2",m),ife=$("#ife",m),g=null,LAST=3,inn=false;
+function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cab=$("#cabin",m),row=$("#seats",m),ins=$("#inside",m),seats=$$(".seat",m),v=$("#reel2",m),ife=$("#ife",m),g=null,LAST=3,inn=false;
   var names=seats.map(function(s){return s.dataset.names.split("|")});
   function guest(i,n){var s=seats[i];if(s._n===n)return;s._n=n;$$(".g",s).forEach(function(e,k){e.classList.toggle("on",k===n)});$$(".tiles i",s).forEach(function(e,k){e.classList.toggle("on",k===n)});$(".ui p",s).textContent=names[i][n]}
   seats.forEach(function(s,i){guest(i,0)});
@@ -130,9 +130,9 @@ function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cab=$("#cabin",
   new IntersectionObserver(function(e){inn=e[0].isIntersecting;if(inn&&!calm){var p=v.play();p&&p.catch(function(){})}else v.pause()},{threshold:.01}).observe(fl);
   var clamp=function(x){return Math.max(0,Math.min(1,x))},ss=function(x){x=clamp(x);return x*x*(3-2*x)};
   function go(){if(!g)return;var r=fl.getBoundingClientRect(),q=calm?.3:clamp(-r.top/(r.height-g.h)),p=clamp(q/.3),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,s=Math.pow(g.s,1-e),k=(s-1)/(g.s-1),t=clamp((q-.34)/.6)*LAST,a=Math.min(LAST,Math.floor(t)+ss((t%1-.12)/.76));
-    if(calm){s=1;k=0}cab.style.transformOrigin=g.x+"px "+g.y+"px";cab.style.transform="translate("+(g.w/2-g.x)*k+"px,"+(g.h/2-g.y)*k+"px) scale("+s+")";row.style.transform="translateX("+(-a*g.step)+"px)";
-    seats.forEach(function(el,i){el.style.setProperty("--dim",Math.min(.55,Math.abs(i-1-a)*.55))});row.style.setProperty("--ui",clamp((p-.55)/.3));fl.style.setProperty("--tx",calm?1:clamp((p-.7)/.25))}
-  function measure(){row.style.transform=cab.style.transform="none";var o=cab.getBoundingClientRect(),r=ife.getBoundingClientRect();g={x:r.left-o.left+r.width/2,y:r.top-o.top+r.height/2,s:Math.max(o.width/r.width,o.height/r.height)*1.03,w:o.width,h:o.height,step:seats[1].offsetWidth*1.075};go()}
+    if(calm){s=1;k=0}cab.style.transformOrigin=g.x+"px "+g.y+"px";cab.style.transform="translate("+(g.w/2-g.x)*k+"px,"+(g.h/2-g.y)*k+"px) scale("+s+")";row.style.transform="translateX("+(-a*g.step)+"px)";ins.style.setProperty("--pan",(-a*g.step*.07)+"px");
+    seats.forEach(function(el,i){el.style.setProperty("--dim",Math.min(.3,Math.abs(i-1-a)*.3))});row.style.setProperty("--ui",clamp((p-.55)/.3));fl.style.setProperty("--tx",calm?1:clamp((p-.7)/.25))}
+  function measure(){row.style.transform=cab.style.transform="none";var o=cab.getBoundingClientRect(),r=ife.getBoundingClientRect();g={x:r.left-o.left+r.width/2,y:r.top-o.top+r.height/2,s:Math.max(o.width/r.width,o.height/r.height)*1.03,w:o.width,h:o.height,step:seats[1].offsetWidth*1.12};go()}
   on(window,"resize",measure);measure();fly=go}
 
 /* opening, 1.3 seconds, once a visit: the logo's lines load around three guests, then the picture opens into the hero */

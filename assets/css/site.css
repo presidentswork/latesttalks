@@ -516,3 +516,27 @@ footer .soc{display:flex;gap:18px}
 @media(max-width:1020px) and (max-height:700px){.sheet{padding-top:84px;padding-bottom:14px}.sheet a{font-size:1.6rem;padding-top:8px;padding-bottom:8px}.sheet a:last-of-type{margin-bottom:12px}}
 /* the hero stays dark in light mode, and so does the menu bar while it sits on the hero (site.js adds .over) */
 [data-theme=light] :is(.hero,.open){background:var(--ink)}
+/* the plane, seen from your seat. cabin.svg is the room, and the seats are the row in front of you. */
+.cabin{background:#0c1c40}.cabin::before{display:none}
+.inside{position:absolute;top:0;left:64%;height:166.67%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--pan,0px)))}
+.seats{--sw:min(37vw,62vh,700px);--step:calc(var(--sw)*1.12)}
+.seat{top:35.5vh;bottom:auto;height:92vh;border-radius:0;background:none;box-shadow:none}
+.seat .back{position:absolute;inset:0;border-radius:calc(var(--sw)*.17) calc(var(--sw)*.17) 0 0/calc(var(--sw)*.13) calc(var(--sw)*.13) 0 0;
+  background:linear-gradient(#ffffff2e,#fff0 5%),linear-gradient(90deg,#0d1b3d,#2c4a8c 5%,#4468b4 10%,#2f4f95 13%,#345599 50%,#2f4f95 87%,#4468b4 90%,#2c4a8c 95%,#0d1b3d);
+  box-shadow:inset 0 3px 0 #8fb0ea,0 -2px 26px #06102a80,0 0 44px #06102acc}
+.seat .back::after{content:"";position:absolute;left:11.5%;right:11.5%;top:0;bottom:0;border:solid #17285299;border-width:0 2px;box-shadow:1px 0 0 #7d9fdc55,-1px 0 0 #7d9fdc55}
+.seat::after{border-radius:calc(var(--sw)*.17) calc(var(--sw)*.17) 0 0/calc(var(--sw)*.13) calc(var(--sw)*.13) 0 0;background:#0a1836}
+.seat .cloth{top:-5px;left:15%;right:15%;height:calc(var(--sw)*.185);border-radius:9px 9px 5px 5px;display:grid;place-items:center;padding-bottom:1%;
+  background:linear-gradient(#fff,#eef3fb 14%,#fbfcff 40%,#dfe7f4);box-shadow:0 9px 14px -3px #06102a99,inset 0 -5px 0 #fff,inset 0 -6px 0 #b9c7df}
+.seat .cloth::after{display:none}.seat .cloth img{width:66%;height:auto}
+.bezel,.flight .bezel{top:calc(var(--sw)*.235);left:8%;right:8%}
+.tray{top:calc(var(--sw)*.815);bottom:auto;height:calc(var(--sw)*.4);left:10%;right:10%;border-radius:12px;background:linear-gradient(#c9d4e8,#a3b3d0);box-shadow:inset 0 2px 0 #fff,0 0 0 2px #14244c,0 10px 18px #06102a80}
+.tray::after{top:9px;width:64px;height:17px;margin-left:-32px;background:linear-gradient(#5b6f98,#33466f);box-shadow:0 1px 0 #fff}
+.pocket{position:absolute;left:10%;right:10%;top:calc(var(--sw)*1.27);height:60vh;border-radius:8px;background:linear-gradient(#1c3163,#13234b);box-shadow:inset 0 8px 0 #2b457f}
+.pocket b{position:absolute;bottom:100%;left:9%;width:34%;height:calc(var(--sw)*.035);overflow:hidden;background:#fff;color:#12254A;font-size:calc(var(--sw)*.026);line-height:1.4;padding-left:3%;border-radius:4px 4px 0 0}
+/* armrest in the gap beside each seat */
+.seat .arm{position:absolute;left:100.6%;width:calc(var(--sw)*.108);top:calc(var(--sw)*.93);height:90vh;border-radius:calc(var(--sw)*.05) calc(var(--sw)*.05) 0 0;background:linear-gradient(90deg,#5d6f94,#d3dceb 35%,#b2c0d8 70%,#5d6f94);box-shadow:inset 0 4px 0 #fff,0 0 20px #06102a99}
+.shade{background:linear-gradient(90deg,#050b1c 26%,#050b1cf2 35%,#050b1c8c 43%,transparent 54%)}
+@media(max-width:760px){.seats{--sw:min(80vw,46vh)}.seat{top:25.5vh;height:80vh}.inside{left:50%;transform:translateX(calc(-50% + var(--pan,0px))) scale(.72);transform-origin:50% 11.4%;margin-top:-7vh}
+  .shade{background:linear-gradient(transparent 50%,#050b1ce6 63%,#050b1c 72%)}}
+#find .count:empty{display:none}#find .tabs+.count:empty+.grid{padding-top:26px}
