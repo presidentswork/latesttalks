@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build. Put the folder on a
 | Latest Talks+ sign up | `/plus/` |
 | Sponsors and deals | `/sponsors/` |
 | Advertise | `/advertise/` |
-| Be a guest | `/be-a-guest/` |
+| Become a guest | `/become-a-guest/` |
 | On EL AL flights | `/flights/` |
 | Contact | `/contact/` |
 
