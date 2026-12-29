@@ -559,3 +559,7 @@ footer .soc{display:flex;gap:18px}
 @media(max-width:760px){.stage .len{right:12px;bottom:12px;font-size:.84rem;padding:4px 9px}.epinfo .meta{font-size:1rem}}
 @media(max-width:760px){.epinfo>div{min-width:0}.epinfo .acts .btn{flex:1 1 40%;padding-inline:10px}.epinfo .acts .btn-red{flex-basis:100%}}
 @media(max-width:760px){.rowsec:has(.guest) .head .arr{display:grid}}
+/* top 10: the number stands on the right of its photo */
+.rank{flex-direction:row-reverse}.rank .n{margin:0 0 34px -10px}
+@media(max-width:760px){.rank .n{margin-right:0;margin-left:-8px}}
+@media(max-width:760px){.rank:has(.ten){width:90vw}.rank .ten{font-size:9.2rem}}
