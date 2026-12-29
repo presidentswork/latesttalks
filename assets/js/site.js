@@ -20,12 +20,15 @@ function card(e){return'<a class="ep" href="'+link(e.p)+'"><div class="pic"><img
 var match=function(h,w){return w.every(function(x){return h.indexOf(x)>-1})},words=function(v){return v.toLowerCase().trim().split(/\s+/).filter(Boolean)};
 
 /* search window */
-var F=$("#find"),q=$("#q");
-function list(){var w=words(q.value),r=EPS.filter(function(e){return match((e.g+" "+e.t+" "+(e.n?"episode "+e.n:"")).toLowerCase(),w)});
-  $("#count").textContent=r.length?(w.length?r.length+(r.length===1?" episode":" episodes"):"All episodes, newest first"):"Nothing matches that. Try a guest's last name or one word, like Purim.";
+var F=$("#find"),q=$("#q"),ft=$$(".tabs button",F),kind="new";
+function pick(k){kind=k;ft.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===k)});list()}
+ft.forEach(function(b){b.onclick=function(){pick(b.dataset.t);F.scrollTop=0}});
+function list(){var w=words(q.value),r=EPS.filter(function(e){return(kind==="plus"?e.x:kind==="special"?!e.x&&!e.n:true)&&match((e.g+" "+e.t+" "+(e.n?"episode "+e.n:"")).toLowerCase(),w)});
+  if(kind==="top")r.sort(function(a,b){return b.w-a.w});
+  $("#count").textContent=r.length?r.length+(r.length===1?" episode":" episodes"):kind!=="new"?"Nothing matches that here. Try Newest to search every episode.":"Nothing matches that. Try a guest's last name or one word, like Purim.";
   $("#grid").innerHTML=r.map(card).join("")}
 q.addEventListener("input",list);
-function browse(){setSheet(false);q.value="";list();if(!F.open){F.classList.add("fresh");F.showModal()}F.scrollTop=0;q.focus();D.body.classList.add("locked")}
+function browse(){setSheet(false);q.value="";pick("new");if(!F.open){F.classList.add("fresh");F.showModal()}F.scrollTop=0;q.focus();D.body.classList.add("locked")}
 function shut(d){if(!d.open||d.classList.contains("bye"))return;if(calm){d.close();return}d.classList.add("bye");setTimeout(function(){d.close();d.classList.remove("bye","fresh")},410)}
 F.addEventListener("cancel",function(e){e.preventDefault();shut(F)});F.addEventListener("close",function(){D.body.classList.remove("locked")});
 
