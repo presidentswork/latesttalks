@@ -39,10 +39,10 @@ burger.onclick=function(){setSheet(!sheet.classList.contains("on"))};
 addEventListener("scroll",function(){var y=scrollY,d=y-last;head.classList.toggle("solid",y>80);if(y<80)head.classList.remove("away");else if(Math.abs(d)>4)head.classList.toggle("away",d>0&&!sheet.classList.contains("on"));last=y;if(fly)fly()},{passive:true});
 
 D.addEventListener("keydown",function(e){if(e.key==="Escape")setSheet(false);if(e.key==="/"&&!F.open&&!/INPUT|TEXTAREA|SELECT/.test(D.activeElement.tagName)){e.preventDefault();browse()}});
-D.addEventListener("click",function(e){var t=e.target.closest("[data-close],[data-find],[data-play],[data-code],[data-share]");if(!t)return;
+D.addEventListener("click",function(e){var fc=e.target.closest(".coupon .face"),t=fc?$(".stub",fc.parentNode):e.target.closest("[data-close],[data-find],[data-play],[data-code],[data-share]");if(!t)return;
   if(t.hasAttribute("data-close"))shut(F);else if(t.hasAttribute("data-find"))browse();else if(t.dataset.play)play(t.dataset.play);
-  else{var was=t.dataset.was||(t.dataset.was=t.textContent),txt=t.dataset.code||t.dataset.share||location.href.split("#play")[0];
-    var say=function(m){t.textContent=m;setTimeout(function(){t.textContent=was},1800)};(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){say("Copied")},function(){say(txt)})}});
+  else{var sy=$("[data-say]",t)||t,was=t.dataset.was||(t.dataset.was=sy.textContent),txt=t.dataset.code||t.dataset.share||location.href.split("#play")[0];
+    var say=function(m){sy.textContent=m;t.classList.add("got");setTimeout(function(){sy.textContent=was;t.classList.remove("got")},1800)};(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){say("Copied")},function(){say(txt)})}});
 
 /* previews: pointing at a card flips through moments from that episode */
 var timer,CARDS=".ep,.film,.rank";

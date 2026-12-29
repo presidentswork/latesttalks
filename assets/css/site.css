@@ -494,3 +494,26 @@ footer .soc{display:flex;gap:18px}
 #find .tabs{padding:14px var(--pad) 0}#find .count{padding-top:14px}
 #find.fresh .tabs{animation:settle .7s .18s var(--ease) backwards}
 @media(max-width:480px){.tabs{gap:15px;justify-content:space-between}.tabs button{font-size:.94rem;letter-spacing:-.01em}}
+/* deals as coupons: a paper face and a red stub that pulls away along the perforation */
+.deals{border:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.6vw,26px)}
+.coupon{--r:13px;display:grid;grid-template-columns:1fr clamp(150px,13.5vw,220px);color:#0B1A36}
+.coupon>*{padding:clamp(24px,2.4vw,38px)}
+.coupon .face{background:#fff;border-radius:14px 0 0 14px;display:flex;flex-direction:column;
+  -webkit-mask:radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.coupon h3{font-size:1.1rem;font-stretch:104%;font-weight:680}
+.coupon .face b{display:block;margin:clamp(22px,2.6vw,42px) 0 10px;font-size:clamp(3.2rem,5.9vw,6.6rem);font-weight:800;font-stretch:96%;letter-spacing:-.05em;line-height:.88;white-space:nowrap}
+.coupon .face p{color:#33435F;font-size:1.06rem;line-height:1.4;max-width:25em}
+.coupon .stub{position:relative;background:var(--red);color:#fff;border-radius:0 14px 14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding-inline:16px;transform-origin:0 100%;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  -webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.coupon .stub::before{content:"";position:absolute;left:-1px;top:20px;bottom:20px;border-left:3px dashed #fff}
+.stub .cd{font-size:clamp(1.35rem,1.75vw,1.9rem);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.stub [data-say]{font-weight:600;font-size:1rem}
+.stub.got{transform:translateX(7px) rotate(2.5deg)}
+@media(hover:hover){.coupon .stub:hover{transform:translateX(7px) rotate(2.5deg)}}
+.coupon .stub:focus-visible{outline:3px solid #fff;outline-offset:-9px}
+[data-theme=light] .coupon{filter:drop-shadow(0 0 1px #6F8DBB) drop-shadow(0 6px 16px #1b386a1f)}
+@media(max-width:1020px){.deals{grid-template-columns:1fr}.coupon{grid-template-columns:1fr 200px}}
+@media(max-width:560px){.coupon{grid-template-columns:1fr 122px}.coupon>*{padding:22px 20px}.coupon .stub{padding-inline:10px}.coupon .face b{font-size:clamp(2.7rem,14vw,3.6rem);margin-top:22px}.stub .cd{font-size:1.2rem}.stub [data-say]{font-size:.92rem}.coupon .face p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.coupon .stub{transition:none}}
+.coupon .face{cursor:pointer}@media(max-width:560px){.deals{gap:24px}}
+@media(max-width:345px){.coupon{grid-template-columns:1fr 104px}.coupon>*{padding:20px 14px}.coupon .stub{padding-inline:8px}.coupon .face b{font-size:2.4rem}}
