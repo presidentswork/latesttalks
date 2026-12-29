@@ -572,3 +572,8 @@ footer .soc{display:flex;gap:18px}
 @media(hover:hover){:is(.film,.ep):hover .locked-half::after,a.locked-half:hover::after{background:linear-gradient(transparent 24%,#D81F2A99 58%,#D81F2A 100%)}}
 /* top 10 numbers in dark mode: white that melts into the background */
 html:not([data-theme=light]) .rank .n{background-image:linear-gradient(#fff 10%,#D6E6FA 30%,#9DC1EEb8 48%,#7DADEA5c 66%,#7DADEA1f 79%,#7DADEA00 90%)}
+/* sponsors: one row that moves by itself */
+#sponsors .row{gap:16px}.spin{flex:none;width:calc((100vw - 2*var(--pad) - 48px)/4)}.spin>*{width:100%}
+#sponsors .under{display:none}
+@media(max-width:760px){#sponsors .row{gap:10px}.spin{width:calc((100vw - 2*var(--pad) - 10px)/2)}#sponsors .head .arr{display:grid}#sponsors .head .link{display:none}#sponsors .under{display:block}}
+.spin .tile{padding:9% 14%}.spin .tile.word{font-size:clamp(1.05rem,1.7vw,1.7rem)}

@@ -69,10 +69,10 @@ function forms(m){$$("form[data-form]",m).forEach(function(f){f.addEventListener
   location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(f.dataset.form)+"&body="+encodeURIComponent(lines.join("\n"));done.textContent="Your email opened with your details. Press send to finish."})})}
 
 /* rows with arrows */
-function rows(m){$$(".rowsec",m).forEach(function(s){var r=$(".row",s),a=$$(".arr",s);if(!r||!a.length||s.id==="most")return;var up=function(){a[0].disabled=r.scrollLeft<8;a[1].disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};
+function rows(m){$$(".rowsec",m).forEach(function(s){var r=$(".row",s),a=$$(".arr",s);if(!r||!a.length||s.id==="most"||s.id==="sponsors")return;var up=function(){a[0].disabled=r.scrollLeft<8;a[1].disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-8};
   a.forEach(function(b){b.onclick=function(){r.scrollBy({left:b.dataset.dir*r.clientWidth*.78,behavior:calm?"auto":"smooth"})}});r.addEventListener("scroll",up,{passive:true});on(window,"resize",up);up()})}
 
-/* most watched: moves by itself every 3 seconds and goes round */
+/* most watched, and the sponsors: moves by itself every 3 seconds and goes round */
 function most(s){if(!s)return;var r=$(".row",s),n=r.children.length/2,seen=false,over=false,rest=0,pos=0;
   var at=function(i){return r.children[i].offsetLeft-r.children[0].offsetLeft},go=function(i,how){r.scrollTo({left:at(i),behavior:how})};
   var where=function(){var b=0;for(var i=1;i<r.children.length;i++)if(Math.abs(at(i)-r.scrollLeft)<Math.abs(at(b)-r.scrollLeft))b=i;return b};
@@ -157,7 +157,7 @@ function opening(){if(calm||scrollY>10||location.hash.length>2)return;try{if(ses
 function mount(){var m=$("main");over();if(live)live.abort();live=new AbortController();timers.forEach(clearInterval);timers=[];
   if(file&&!B)$$("a[href]").forEach(function(a){var h=a.getAttribute("href"),p=h.split("#");if(/^\.\.?\//.test(h)&&/\/$/.test(p[0]))a.setAttribute("href",p[0]+"index.html"+(p[1]?"#"+p[1]:""))});
   var here=D.body.dataset.page;$$("nav a,.sheet a").forEach(function(a){if(a.dataset.p===here)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  forms(m);rows(m);most($("#most",m));filters(m);spots(m);hero(m);plane(m);if($("#reel",m))opening();
+  forms(m);rows(m);most($("#most",m));most($("#sponsors",m));filters(m);spots(m);hero(m);plane(m);if($("#reel",m))opening();
   var s=$("#stage",m);if(s&&s.dataset.id&&/#play$/.test(location.hash)&&hosted)play(s.dataset.id)}
 window.LT={mount:mount,close:function(){setSheet(false);if(F.open)F.close()}};
 if(!B)mount();
