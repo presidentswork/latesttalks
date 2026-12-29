@@ -436,41 +436,33 @@ footer .soc{display:flex;gap:18px}
 @media(max-width:760px){.rank:has(.ten){width:96vw}.rank .ten{font-size:10.5rem}}
 
 /* ---------- dark and light ---------- */
-:root,[data-theme=light] :is(.board,.flight){
+:root,[data-theme=light] :is(.board,.flight,.hero,.open,header.over){
   color-scheme:dark;--text2:#D3DCEC;--hi:#fff;--link:#B5D4F4;--link2:#6C9FE0;--field:#47588A;--ph:#7C8AAB;--talks:#fff;--n1:#fff;--n2:#B5D4F4;--n3:#2F66B8;
   --ink:#070B16;--deck:#111A30;--deck2:#1A2645;--line:#2A3960;--text:#F4F7FC;--soft:#A9B5CE}
 [data-theme=light]{
   color-scheme:light;--ink:#F2F6FC;--deck:#FFFFFF;--deck2:#DEE8F6;--line:#C3D1E6;--text:#0A1428;--soft:#4C5C79;
   --text2:#2B3A56;--hi:#0A1428;--link:#1D4E9E;--link2:#2F66B8;--field:#8496B5;--ph:#66758F;--talks:#2F66B8;--n1:#1D4E9E;--n2:#2F66B8;--n3:#8FB8EA}
-[data-theme=light] :is(.board,.flight),.work{color:#F4F7FC}
+[data-theme=light] :is(.board,.flight,.hero,.open,header.over),.work{color:#F4F7FC}
 .locked-half,.pic .when{color:#fff}
 .theme .moon,[data-theme=light] .theme .sun{display:none}.theme .sun,[data-theme=light] .theme .moon{display:block}
-[data-theme=light] .icon:hover{background:#0A142814}
+[data-theme=light] .icon:hover{background:#0A142814}[data-theme=light] header.over .icon:hover{background:#ffffff1f}
 [data-theme=light] :is(.fields input,.fields textarea,.fields select){background-color:#fff}
 [data-theme=light] .btn-glass{background:#D5E2F4;color:#0A1428}
 [data-theme=light] .btn-white{background:#12254A;color:#fff}
-[data-theme=light] .work .btn-white,[data-theme=light] :is(.board,.flight) .btn-white{background:#fff;color:#070B16}
-[data-theme=light] :is(.board,.flight) .btn-glass{background:rgba(120,146,196,.3);color:#fff}
+[data-theme=light] .work .btn-white,[data-theme=light] :is(.board,.flight,.hero,.open,header.over) .btn-white{background:#fff;color:#070B16}
+[data-theme=light] :is(.board,.flight,.hero,.open,header.over) .btn-glass{background:rgba(120,146,196,.3);color:#fff}
 [data-theme=light] :is(.tile,.box,.guest,.become,.plat a){box-shadow:0 0 0 1px var(--line)}
 [data-theme=light] .arr,[data-theme=light] .bar .x{background:var(--deck2)}
 [data-theme=light] .x:hover svg{color:#fff}
 [data-theme=light] .spot button[aria-pressed=true]{background:#12254A;color:#fff}
 [data-theme=light] .plans label:has(input:checked){border-color:#12254A}
-[data-theme=light] .now .play{background:#D5E2F4}[data-theme=light] .now .who:hover .play{color:#fff}
-[data-theme=light] .bars i{background:#0A142830}[data-theme=light] .bars i::after{background:#0A1428}[data-theme=light] .bars button:hover{background:#0A142814}
 [data-theme=light] .ephead>.glow{opacity:.3}
 [data-theme=light] .fields select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4E9E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E")}
-@media(min-width:761px){
-  [data-theme=light] .reel{width:64%;-webkit-mask-image:linear-gradient(90deg,transparent,#0005 14%,#000 34%);mask-image:linear-gradient(90deg,transparent,#0005 14%,#000 34%)}
-  [data-theme=light] .hero h1{max-width:7.95em}[data-theme=light] .hero::after{inset:80% 0 -1px}
-}
-@media(max-width:760px){[data-theme=light] .hero-in{padding-top:51svh}[data-theme=light] .hero::after{inset:40% 0 -1px}}
-@media(hover:hover){[data-theme=light] .btn-white:hover,[data-theme=light] .guest:hover .btn{background:var(--red);color:#fff}[data-theme=light] .btn-glass:hover{background:#BFD3EE}[data-theme=light] .guest:hover{box-shadow:var(--stripes)}[data-theme=light] a.tile:hover{box-shadow:var(--stripes)}[data-theme=light] .work .btn-white:hover,[data-theme=light] :is(.board,.flight) .btn-white:hover{background:var(--b3);color:#070B16}}
+@media(hover:hover){[data-theme=light] .btn-white:hover,[data-theme=light] .guest:hover .btn{background:var(--red);color:#fff}[data-theme=light] .btn-glass:hover{background:#BFD3EE}[data-theme=light] .guest:hover{box-shadow:var(--stripes)}[data-theme=light] a.tile:hover{box-shadow:var(--stripes)}[data-theme=light] .work .btn-white:hover,[data-theme=light] :is(.board,.flight,.hero,.open,header.over) .btn-white:hover{background:var(--b3);color:#070B16}}
 .ephead .hit span{color:#fff}
 [data-theme=light] nav a[aria-current]{box-shadow:0 2px 0 var(--b1)}
 [data-theme=light] body[data-page=flights] header{background:color-mix(in srgb,var(--ink) 92%,transparent)}
-@media(max-width:760px){[data-theme=light] .hero-in{padding-top:56svh}[data-theme=light] .reel{-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
-[data-theme=light] header::before{background:linear-gradient(var(--ink) 20%,transparent)}}
+@media(max-width:760px){[data-theme=light] header:not(.over)::before{background:linear-gradient(var(--ink) 20%,transparent)}}
 
 /* hero photos */
 .ph{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}.ph.on{visibility:visible}
@@ -522,3 +514,5 @@ footer .soc{display:flex;gap:18px}
 .sheet .mode svg{width:19px;height:19px;order:-1}
 .sheet a:last-of-type{margin-bottom:22px}
 @media(max-width:1020px) and (max-height:700px){.sheet{padding-top:84px;padding-bottom:14px}.sheet a{font-size:1.6rem;padding-top:8px;padding-bottom:8px}.sheet a:last-of-type{margin-bottom:12px}}
+/* the hero stays dark in light mode, and so does the menu bar while it sits on the hero (site.js adds .over) */
+[data-theme=light] :is(.hero,.open){background:var(--ink)}
