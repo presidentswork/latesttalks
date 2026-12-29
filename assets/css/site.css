@@ -570,3 +570,5 @@ footer .soc{display:flex;gap:18px}
 .locked-half::after{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(transparent 26%,#070B1666 56%,#070B16cc 100%);-webkit-mask-image:linear-gradient(transparent 36%,#000 78%);mask-image:linear-gradient(transparent 36%,#000 78%)}
 .locked-half{text-shadow:0 1px 12px #070B16b3}
 @media(hover:hover){:is(.film,.ep):hover .locked-half::after,a.locked-half:hover::after{background:linear-gradient(transparent 24%,#D81F2A99 58%,#D81F2A 100%)}}
+/* top 10 numbers in dark mode: white that melts into the background */
+html:not([data-theme=light]) .rank .n{background-image:linear-gradient(#fff 10%,#D6E6FA 30%,#9DC1EEb8 48%,#7DADEA5c 66%,#7DADEA1f 79%,#7DADEA00 90%)}
