@@ -86,11 +86,12 @@ function most(s){if(!s)return;var r=$(".row",s),n=r.children.length/2,seen=false
 
 /* filters on the episodes page and the guests page */
 function filters(m){var f=$("[data-filter]",m);if(!f)return;var all=$$("[data-h]",m),none=$(".none",m),tabs=$$(".tabs button",m),grid=$("#all",m),first=all.slice(),kind="new";
-  var run=function(){var w=words(f.value),n=0;all.forEach(function(a){var ok=match(a.dataset.h,w)&&(kind==="new"||kind==="top"||a.dataset.k===kind);a.hidden=!ok;if(ok)n++});
+  var run=function(){var w=words(f.value),n=0;all.forEach(function(a){var ok=match(a.dataset.h,w)&&(kind==="new"||kind==="top"||(" "+a.dataset.k+" ").indexOf(" "+kind+" ")>-1);a.hidden=!ok;if(ok)n++});
     $$(".letter",m).forEach(function(l){l.hidden=!$("[data-h]:not([hidden])",l)});$$("[data-calm]",m).forEach(function(x){x.hidden=!!w.length||(tabs.length&&kind!=="new")});none.hidden=n>0};
   f.addEventListener("input",run);
+  $$(".az a",m).forEach(function(b){b.onclick=function(e){var t=$(b.getAttribute("href"),m);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}});
   tabs.forEach(function(b){b.onclick=function(){kind=b.dataset.t;tabs.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-    var o=kind==="top"?first.slice().sort(function(a,c){return c.dataset.v-a.dataset.v}):first;o.forEach(function(x){grid.appendChild(x)});run()}});run()}
+    var o=kind==="top"?first.slice().sort(function(a,c){return c.dataset.v-a.dataset.v}):first;if(grid)o.forEach(function(x){grid.appendChild(x)});run()}});run()}
 
 /* ad spots: picking one fills in the form */
 function spots(m){var bs=$$("[data-spot]",m);if(!bs.length)return;var sel=$("[name=Spot]",m);
@@ -125,9 +126,10 @@ function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cv=$("#cabin",m
   function load(){if(!near||!kind||im[kind].length)return;var a=im[kind],k=kind,get=function(i){var p=new Image();p.decoding="async";p.onload=function(){p.ok=true;drawn=-1;if(calm||!inn)draw()};p.src=asset("assets/img/cabin/"+k+"_"+(i<10?"0":"")+i+".webp");a[i]=p};
     get(0);for(var s=8;s>=1;s/=2)for(var i=0;i<N;i+=s)if(!a[i])get(i);if(!a[N-1])get(N-1)}
   function size(){W=cv.clientWidth;H=cv.clientHeight;var d=Math.min(devicePixelRatio||1,W<761?2:1.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);var k=W/H<.95?"tall":"wide";if(k!==kind){kind=k;load()}drawn=-1}
-  function put(p,a){var k=Math.max(cv.width/p.naturalWidth,cv.height/p.naturalHeight),w=p.naturalWidth*k,h=p.naturalHeight*k;c.globalAlpha=a;c.drawImage(p,(cv.width-w)/2,(cv.height-h)*(kind==="tall"?.35:.5),w,h);c.globalAlpha=1}
+  function put(p,t){var k=Math.max(cv.width/p.naturalWidth,cv.height/p.naturalHeight),w=p.naturalWidth*k,h=p.naturalHeight*k,x=(cv.width-w)/2,y=(cv.height-h)*(kind==="tall"?.35:.5),v=kind==="tall"?[.06,.1]:[.36,.14],g=1+.02*t;
+    c.drawImage(p,x-w*v[0]*(g-1),y-h*v[1]*(g-1),w*g,h*g)}
   function find(i,d){for(var a=im[kind];i>=0&&i<N;i+=d)if(a[i]&&a[i].ok)return i;return-1}
-  function draw(){if(Math.abs(at-drawn)<.004)return;var lo=find(Math.floor(at),-1),hi=find(Math.floor(at)+1,1);if(lo<0)lo=hi;if(lo<0)return;drawn=at;put(im[kind][lo],1);if(hi>lo)put(im[kind][hi],clamp((at-lo)/(hi-lo)))}
+  function draw(){if(Math.abs(at-drawn)<.004)return;var lo=find(Math.floor(at),-1);if(lo<0)lo=find(0,1);if(lo<0)return;drawn=at;put(im[kind][lo],clamp(at-lo))}
   var clamp=function(x){return Math.max(0,Math.min(1,x))},want=function(){var r=fl.getBoundingClientRect();return calm?0:clamp((-r.top+H*.25)/(r.height-H*.75))*(N-1)};
   function loop(){if(dead||!inn)return;at+=(want()-at)*.09;draw();requestAnimationFrame(loop)}
   new IntersectionObserver(function(e){if(e[0].isIntersecting){near=true;load()}},{rootMargin:"1400px"}).observe(fl);

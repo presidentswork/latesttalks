@@ -541,3 +541,13 @@ footer .soc{display:flex;gap:18px}
 @media(max-width:760px){.board .len{right:12px;bottom:12px;font-size:.84rem;padding:4px 9px}.board .txt .meta{margin-top:10px;font-size:.95rem}.board .sub{margin-top:12px}}
 .board .art{container-type:inline-size}
 @media(min-width:761px){.board .len{right:1.8cqw;bottom:1.6cqw;padding:1.25cqw 2cqw;font-size:max(.95rem,2.1cqw);background:#070B16}}
+/* search sits last in the menu bar, with its name */
+.find span{display:none}
+@media(min-width:1021px){.right .find{width:auto;display:flex;align-items:center;gap:9px;padding:0 12px;font-weight:600;font-size:.98rem;margin-right:-12px}.find span{display:inline}
+/* hero: who is on and the bars sit on the right */
+.hero .now{position:absolute;right:var(--pad);bottom:clamp(44px,8.5vh,96px);width:340px;margin:0}}
+/* guests: letters */
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:34px}.az[hidden]{display:none}
+.az a{min-width:42px;height:42px;display:grid;place-items:center;border-radius:7px;background:var(--deck2);font-weight:680;transition:background .2s}
+.az a:hover{background:var(--red);color:#fff}.letter{scroll-margin-top:100px}
+@media(max-width:760px){.topics{flex-wrap:wrap;justify-content:flex-start;gap:2px 20px;overflow:visible}}
