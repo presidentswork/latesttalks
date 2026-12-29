@@ -476,3 +476,9 @@ footer .soc{display:flex;gap:18px}
 .ph{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}.ph.on{visibility:visible}
 .reel .ph img{animation:drift 9s linear both paused}.reel .ph.on img{animation-play-state:running}.reel.held .ph img{animation-play-state:paused}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+
+/* on phones the light and dark button is in the menu */
+.sheet .mode{display:flex;align-items:center;justify-content:space-between;width:100%}.sheet .mode svg{width:28px;height:28px}
+@media(max-width:1020px){.right .theme{display:none}}
+.sheet{overflow-y:auto}
+@media(max-width:1020px) and (max-height:700px){.sheet a,.sheet .mode{padding-top:9px;padding-bottom:9px}}

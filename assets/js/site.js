@@ -50,9 +50,9 @@ D.addEventListener("pointerover",function(ev){if(ev.pointerType==="touch")return
 D.addEventListener("pointerout",function(ev){var c=ev.target.closest&&ev.target.closest(CARDS);if(c&&!c.contains(ev.relatedTarget))stop(c)});
 
 /* light and dark. The site starts dark and remembers what the visitor picks. */
-var H=D.documentElement,tb=$("[data-theme-btn]");
-function theme(){var l=H.dataset.theme==="light";tb.setAttribute("aria-label",l?"Use dark mode":"Use light mode");tb.title=l?"Dark mode":"Light mode";$("meta[name=theme-color]").content=l?"#F2F6FC":"#070B16"}
-tb.onclick=function(){if(H.dataset.theme==="light")delete H.dataset.theme;else H.dataset.theme="light";try{localStorage.setItem("lt-theme",H.dataset.theme||"dark")}catch(x){}theme()};theme();
+var H=D.documentElement,tbs=$$("[data-theme-btn]");
+function theme(){var l=H.dataset.theme==="light";tbs.forEach(function(b){var s=$("span",b),n=l?"Dark mode":"Light mode";if(s)s.textContent=n;else{b.setAttribute("aria-label",l?"Use dark mode":"Use light mode");b.title=n}});$("meta[name=theme-color]").content=l?"#F2F6FC":"#070B16"}
+tbs.forEach(function(b){b.onclick=function(){if(H.dataset.theme==="light")delete H.dataset.theme;else H.dataset.theme="light";try{localStorage.setItem("lt-theme",H.dataset.theme||"dark")}catch(x){}theme()}});theme();
 
 /* playing: in the page on the live site, on YouTube when the file is opened from a computer */
 function play(id){var s=$("#stage");
