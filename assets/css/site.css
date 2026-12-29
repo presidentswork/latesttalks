@@ -471,3 +471,8 @@ footer .soc{display:flex;gap:18px}
 [data-theme=light] body[data-page=flights] header{background:color-mix(in srgb,var(--ink) 92%,transparent)}
 @media(max-width:760px){[data-theme=light] .hero-in{padding-top:56svh}[data-theme=light] .reel{-webkit-mask-image:linear-gradient(#000 60%,transparent 96%);mask-image:linear-gradient(#000 60%,transparent 96%)}
 [data-theme=light] header::before{background:linear-gradient(var(--ink) 20%,transparent)}}
+
+/* hero photos */
+.ph{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:transform}.ph.on{visibility:visible}
+.reel .ph img{animation:drift 9s linear both paused}.reel .ph.on img{animation-play-state:running}.reel.held .ph img{animation-play-state:paused}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.11)}}

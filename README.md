@@ -16,4 +16,6 @@ Plain HTML, CSS and JavaScript. Nothing to install or build. Put the folder on a
 
 **Forms.** Put the address of your form service in `FORMS`, at the top of `assets/js/site.js`. Until then a form opens an email to ads@latesttalks.com.
 
-**Hero video.** Replace `assets/video/hero.mp4`. The names and times are in `data-cues` on the video in `index.html`.
+**Hero photos.** They are `assets/img/h_*.webp`. The names under them are in `data-cues` in `index.html`.
+
+**EL AL seat screen.** It plays `assets/video/hero.mp4`.

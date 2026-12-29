@@ -93,17 +93,28 @@ function spots(m){var bs=$$("[data-spot]",m);if(!bs.length)return;var sel=$("[na
   var mark=function(){bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.spot===sel.value)})};
   bs.forEach(function(b){b.onclick=function(){sel.value=b.dataset.spot;mark();$("#ask",m).scrollIntoView({behavior:calm?"auto":"smooth",block:"start"})}});sel.onchange=mark}
 
-/* the video in the hero, and who is on screen */
-function hero(m){var v=$("#reel",m);if(!v)return;var CUES=JSON.parse(v.dataset.cues),bars=$("#bars",m),held=calm,cur=-1,inn=true,dead=false;
-  bars.innerHTML=CUES.map(function(){return"<i></i>"}).join("")+'<button id="hold" aria-label="'+(held?"Play":"Pause")+' video">'+ico(held?"play":"pause")+"</button>";
-  var segs=$$("i",bars),run=function(){if(inn&&!held){var p=v.play();p&&p.catch(function(){})}else v.pause()};
-  new IntersectionObserver(function(e){inn=e[0].isIntersecting;run()},{threshold:.01}).observe(v);
-  on(window,"pagehide",function(){dead=true});if(live)live.signal.addEventListener("abort",function(){dead=true});
-  (function tick(){if(dead)return;var t=v.currentTime,n=0;CUES.forEach(function(c,i){if(t>=c.at)n=i});var end=n+1<CUES.length?CUES[n+1].at:(v.duration||+v.dataset.dur);
-    segs.forEach(function(s,i){s.style.setProperty("--f",i<n?1:i>n?0:Math.min(1,(t-CUES[n].at)/(end-CUES[n].at)))});
-    if(n!==cur){cur=n;var c=CUES[n];$("#nowName",m).textContent=c.name;$("#nowEp",m).textContent=c.ep;$("#who",m).href=link(c.p)}
-    if(inn)requestAnimationFrame(tick);else setTimeout(tick,400)})();
-  $("#hold",m).onclick=function(){held=!held;run();this.innerHTML=ico(held?"play":"pause");this.setAttribute("aria-label",held?"Play video":"Pause video")}}
+/* the photos in the hero. A new one pushes in from the right every few seconds, and a finger can swipe them both ways. */
+function hero(m){var box=$("#reel",m);if(!box)return;var C=JSON.parse(box.dataset.cues),ph=$$(".ph",box),bars=$("#bars",m),HOLD=3800,MOVE=calm?0:950,held=calm,inn=true,cur=0,past=0,busy=false,then=performance.now(),dead=false;
+  bars.innerHTML=C.map(function(){return"<i></i>"}).join("")+'<button id="hold" aria-label="'+(held?"Play":"Pause")+' photos">'+ico(held?"play":"pause")+"</button>";
+  var segs=$$("i",bars),load=function(n){var i=$("img",ph[n]);if(!i.src)i.src=asset(i.dataset.src);return i};
+  var name=function(){var c=C[cur];$("#nowName",m).textContent=c.name;$("#nowEp",m).textContent=c.ep;$("#who",m).href=link(c.p)};
+  function go(d){if(busy)return;var n=(cur+d+C.length)%C.length,a=ph[cur],b=ph[n],i=load(n);busy=true;
+    var move=function(){if(dead)return;cur=n;past=0;name();load((n+1)%C.length);b.classList.add("on");
+      var e={duration:MOVE,easing:"cubic-bezier(.7,0,.18,1)",fill:"both"},x=d*100;
+      b.style.zIndex=2;a.style.zIndex=1;
+      var p=b.animate([{transform:"translateX("+x+"%)"},{transform:"none"}],e),q=a.animate([{transform:"none"},{transform:"translateX("+-x+"%)"}],e);
+      p.onfinish=function(){a.classList.remove("on");p.cancel();q.cancel();busy=false}};
+    (i.decode?i.decode():Promise.resolve()).then(move,move)}
+  new IntersectionObserver(function(e){inn=e[0].isIntersecting},{threshold:.01}).observe(box);
+  if(live)live.signal.addEventListener("abort",function(){dead=true});
+  (function tick(t){if(dead)return;t=t||performance.now();if(!held&&inn&&!busy&&!D.hidden)past+=Math.min(100,t-then);then=t;
+    segs.forEach(function(s,i){s.style.setProperty("--f",i<cur?1:i>cur?0:Math.min(1,past/HOLD))});if(past>=HOLD&&!busy)go(1);requestAnimationFrame(tick)})();
+  addEventListener("load",function(){load(1)});if(D.readyState==="complete")load(1);
+  $("#hold",m).onclick=function(){held=!held;box.classList.toggle("held",held);this.innerHTML=ico(held?"play":"pause");this.setAttribute("aria-label",held?"Play photos":"Pause photos")};
+  var h=$("#home",m),x0=null,y0=0,swiped=false;
+  h.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;swiped=false},{passive:true});
+  h.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy)){swiped=true;go(dx<0?1:-1)}},{passive:true});
+  h.addEventListener("click",function(e){if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true)}
 
 /* the plane: first pull back from the screen, then slide along the row, resting at each seat */
 function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cab=$("#cabin",m),row=$("#seats",m),seats=$$(".seat",m),v=$("#reel2",m),ife=$("#ife",m),g=null,LAST=3,inn=false;
