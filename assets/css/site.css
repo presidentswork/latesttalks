@@ -551,3 +551,4 @@ footer .soc{display:flex;gap:18px}
 .az a{min-width:42px;height:42px;display:grid;place-items:center;border-radius:7px;background:var(--deck2);font-weight:680;transition:background .2s}
 .az a:hover{background:var(--red);color:#fff}.letter{scroll-margin-top:100px}
 @media(max-width:760px){.topics{flex-wrap:wrap;justify-content:flex-start;gap:2px 20px;overflow:visible}}
+#cabin{opacity:0;transition:opacity .25s}.cabin-view .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(max-aspect-ratio:95/100){.cabin-view .still{object-position:50% 35%}}

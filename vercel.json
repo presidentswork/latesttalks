@@ -1,1 +1,1 @@
-{"trailingSlash": true, "redirects": [{"source": "/be-a-guest/", "destination": "/become-a-guest/", "permanent": false}]}
+{"trailingSlash": true, "redirects": [{"source": "/be-a-guest/", "destination": "/become-a-guest/", "permanent": false}], "headers": [{"source": "/assets/(img|fonts)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=2592000"}]}]}

@@ -121,21 +121,28 @@ function hero(m){var box=$("#reel",m);if(!box)return;var C=JSON.parse(box.datase
   h.addEventListener("touchend",function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.4*Math.abs(dy)){swiped=true;go(dx<0?1:-1)}},{passive:true});
   h.addEventListener("click",function(e){if(swiped){e.preventDefault();e.stopPropagation();swiped=false}},true)}
 
-/* the plane. A slow walk down the aisle: scrolling moves through 40 rendered frames, and the walk eases after your finger. */
-function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cv=$("#cabin",m),c=cv.getContext("2d"),N=40,im={wide:[],tall:[]},kind="",W=0,H=0,at=0,inn=false,dead=false,near=false,drawn=-1;
-  function load(){if(!near||!kind||im[kind].length)return;var a=im[kind],k=kind,get=function(i){var p=new Image();p.decoding="async";p.onload=function(){p.ok=true;drawn=-1;if(calm||!inn)draw()};p.src=asset("assets/img/cabin/"+k+"_"+(i<10?"0":"")+i+".webp");a[i]=p};
-    get(0);for(var s=8;s>=1;s/=2)for(var i=0;i<N;i+=s)if(!a[i])get(i);if(!a[N-1])get(N-1)}
-  function size(){W=cv.clientWidth;H=cv.clientHeight;var d=Math.min(devicePixelRatio||1,W<761?2:1.5);cv.width=Math.round(W*d);cv.height=Math.round(H*d);var k=W/H<.95?"tall":"wide";if(k!==kind){kind=k;load()}drawn=-1}
-  function put(p,t){var k=Math.max(cv.width/p.naturalWidth,cv.height/p.naturalHeight),w=p.naturalWidth*k,h=p.naturalHeight*k,x=(cv.width-w)/2,y=(cv.height-h)*(kind==="tall"?.35:.5),v=kind==="tall"?[.06,.1]:[.36,.14],g=1+.02*t;
-    c.drawImage(p,x-w*v[0]*(g-1),y-h*v[1]*(g-1),w*g,h*g)}
-  function find(i,d){for(var a=im[kind];i>=0&&i<N;i+=d)if(a[i]&&a[i].ok)return i;return-1}
-  function draw(){if(Math.abs(at-drawn)<.004)return;var lo=find(Math.floor(at),-1);if(lo<0)lo=find(0,1);if(lo<0)return;drawn=at;put(im[kind][lo],clamp(at-lo))}
-  var clamp=function(x){return Math.max(0,Math.min(1,x))},want=function(){var r=fl.getBoundingClientRect();return calm?0:clamp((-r.top+H*.25)/(r.height-H*.75))*(N-1)};
-  function loop(){if(dead||!inn)return;at+=(want()-at)*.09;draw();requestAnimationFrame(loop)}
-  new IntersectionObserver(function(e){if(e[0].isIntersecting){near=true;load()}},{rootMargin:"1400px"}).observe(fl);
-  new IntersectionObserver(function(e){var was=inn;inn=e[0].isIntersecting;if(inn&&!was){at=want();loop()}},{threshold:0}).observe(fl);
-  if(live)live.signal.addEventListener("abort",function(){dead=true});
-  on(window,"resize",function(){size();draw()});size();draw()}
+/* the plane. A slow walk down the aisle: scrolling moves through 157 rendered frames on a canvas.
+   Every eighth frame loads first, so the whole walk works early, and the rest fill in behind it.
+   Frames near you are unpacked ahead of time, so drawing one never has to wait. */
+function plane(m){var fl=$("#elal",m);fly=null;if(!fl)return;var cv=$("#cabin",m),c=cv.getContext("2d",{alpha:false}),N=157,file={},bmp={},busy={},kind="",run=0,at=0,dir=1,last=0,inn=false,dead=false,shown=-1;
+  var clamp=function(x){return Math.max(0,Math.min(1,x))},url=function(i){return asset("assets/img/walk1/"+kind+"_"+("00"+i).slice(-3)+".webp")};
+  function load(){if(run||!kind||dead)return;var me=++run,q=[],on={},go=0;[8,4,2,1].forEach(function(s){for(var i=0;i<N;i+=s)if(!on[i]){on[i]=1;q.push(i)}});
+    function next(){if(dead||me!==run||!q.length)return;var i=q.shift(),done=function(f){if(dead||me!==run)return;if(f){file[i]=f;ahead()}next()};
+      if(hosted)fetch(url(i)).then(function(r){return r.ok?r.blob():null}).then(done,function(){done(null)});else{var p=new Image();p.onload=function(){done(p)};p.onerror=function(){done(null)};p.src=url(i)}}
+    for(;go<6;go++)next()}
+  function unpack(i){if(!file[i]||bmp[i]||busy[i])return;var me=run;busy[i]=1;createImageBitmap(file[i]).then(function(b){delete busy[i];if(dead||me!==run){b.close();return}bmp[i]=b;if(calm||Math.abs(i-at)<9){shown=-1;if(!inn||calm)draw()}},function(){delete busy[i]})}
+  function ahead(){var a=Math.round(at),lo=a-(dir>0?6:14),hi=a+(dir>0?14:6),i;for(i in bmp)if((i<lo-4||i>hi+4)&&i%16){bmp[i].close();delete bmp[i]}for(i=0;i<N;i+=16)unpack(i);for(i=0;i<=14;i++){unpack(a+i*dir);if(i<7)unpack(a-i*dir)}}
+  function near(){var a=Math.min(N-1,Math.max(0,at)),f=Math.floor(a);for(var d=0;d<N;d++){if(bmp[f-d])return f-d;if(bmp[f+d])return f+d}return-1}
+  function draw(){var i=near();if(i<0)return;var t=Math.max(-1,Math.min(1.5,at-i)),key=i+t;if(Math.abs(key-shown)<.02)return;shown=key;var p=bmp[i],k=Math.max(cv.width/p.width,cv.height/p.height),w=p.width*k,h=p.height*k,x=(cv.width-w)/2,y=(cv.height-h)*(kind==="tall"?.35:.5),v=kind==="tall"?[.06,.1]:[.36,.14],g=1+.005*Math.max(0,t);
+    c.drawImage(p,x-w*v[0]*(g-1),y-h*v[1]*(g-1),w*g,h*g);if(!cv.style.opacity)cv.style.opacity=1}
+  function size(){var W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,W<761?1.75:1.25),k=W/H<.95?"tall":"wide";cv.width=Math.round(W*d);cv.height=Math.round(H*d);shown=-1;if(k!==kind){var again=run;kind=k;run=0;file={};for(var i in bmp)bmp[i].close();bmp={};busy={};if(again)load()}}
+  var want=function(){var r=fl.getBoundingClientRect(),h=innerHeight;return calm?0:clamp((-r.top+h*.25)/(r.height-h*.75))*(N-1)};
+  function loop(t){if(dead||!inn)return;var dt=Math.min(60,t-last||16),w=want(),was=at;last=t;at+=(w-at)*(1-Math.exp(-dt/95));if(Math.abs(w-at)<.03)at=w;if(at!==was){dir=at>was?1:-1;ahead()}draw();requestAnimationFrame(loop)}
+  var idle=function(){setTimeout(load,1200)};if(D.readyState==="complete")idle();else on(window,"load",idle);
+  new IntersectionObserver(function(e){if(e[0].isIntersecting)load()},{rootMargin:"1600px"}).observe(fl);
+  new IntersectionObserver(function(e){var was=inn;inn=e[0].isIntersecting;if(inn&&!was){at=want();last=0;ahead();requestAnimationFrame(loop)}},{threshold:0}).observe(fl);
+  if(live)live.signal.addEventListener("abort",function(){dead=true;for(var i in bmp)bmp[i].close();bmp={}});
+  var ww=0;on(window,"resize",function(){if(innerWidth===ww&&cv.clientHeight*1===Math.round(cv.height/(cv.width/cv.clientWidth)))return;ww=innerWidth;size();ahead();draw()});size()}
 
 /* opening, 1.3 seconds, once a visit: the logo's lines load around three guests, then the picture opens into the hero */
 function opening(){if(calm||scrollY>10||location.hash.length>2)return;try{if(sessionStorage.getItem("lt-open"))return;sessionStorage.setItem("lt-open","1")}catch(x){}
