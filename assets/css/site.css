@@ -563,3 +563,10 @@ footer .soc{display:flex;gap:18px}
 .rank{flex-direction:row-reverse}.rank .n{margin:0 0 34px -10px}
 @media(max-width:760px){.rank .n{margin-right:0;margin-left:-8px}}
 @media(max-width:760px){.rank:has(.ten){width:90vw}.rank .ten{font-size:9.2rem}}
+/* locked videos: the blur grows from the middle down, with no edge */
+.locked-half{inset:0!important;height:auto!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;align-items:flex-end!important;place-items:end center;padding-bottom:9%!important;isolation:isolate}
+.locked-half::before,.locked-half::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.locked-half::before{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(transparent 22%,#000 58%);mask-image:linear-gradient(transparent 22%,#000 58%)}
+.locked-half::after{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:linear-gradient(transparent 26%,#070B1666 56%,#070B16cc 100%);-webkit-mask-image:linear-gradient(transparent 36%,#000 78%);mask-image:linear-gradient(transparent 36%,#000 78%)}
+.locked-half{text-shadow:0 1px 12px #070B16b3}
+@media(hover:hover){:is(.film,.ep):hover .locked-half::after,a.locked-half:hover::after{background:linear-gradient(transparent 24%,#D81F2A99 58%,#D81F2A 100%)}}
