@@ -18,4 +18,4 @@ Plain HTML, CSS and JavaScript. Nothing to install or build. Put the folder on a
 
 **Hero photos.** They are `assets/img/h_*.webp`. The names under them are in `data-cues` in `index.html`.
 
-**EL AL seat screen.** It plays `assets/video/hero.mp4`.
+**EL AL cabin.** A 3D render, 40 frames for desktop and 40 for phones, in `assets/img/cabin/`. Scrolling walks through them.
