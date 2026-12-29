@@ -49,6 +49,11 @@ function preview(el){var fr=$$(".fr",el);if(!fr.length||calm)return;var n=-1;fr.
 D.addEventListener("pointerover",function(ev){if(ev.pointerType==="touch")return;var c=ev.target.closest&&ev.target.closest(CARDS);if(!c||c.contains(ev.relatedTarget))return;clearTimeout(timer);preview(c)});
 D.addEventListener("pointerout",function(ev){var c=ev.target.closest&&ev.target.closest(CARDS);if(c&&!c.contains(ev.relatedTarget))stop(c)});
 
+/* light and dark. The site starts dark and remembers what the visitor picks. */
+var H=D.documentElement,tb=$("[data-theme-btn]");
+function theme(){var l=H.dataset.theme==="light";tb.setAttribute("aria-label",l?"Use dark mode":"Use light mode");tb.title=l?"Dark mode":"Light mode";$("meta[name=theme-color]").content=l?"#F2F6FC":"#070B16"}
+tb.onclick=function(){if(H.dataset.theme==="light")delete H.dataset.theme;else H.dataset.theme="light";try{localStorage.setItem("lt-theme",H.dataset.theme||"dark")}catch(x){}theme()};theme();
+
 /* playing: in the page on the live site, on YouTube when the file is opened from a computer */
 function play(id){var s=$("#stage");
   if(!hosted||!s){window.open("https://www.youtube.com/watch?v="+id,"_blank","noopener");return}
@@ -65,8 +70,9 @@ function rows(m){$$(".rowsec",m).forEach(function(s){var r=$(".row",s),a=$$(".ar
 
 /* most watched: moves by itself every 3 seconds and goes round */
 function most(s){if(!s)return;var r=$(".row",s),n=r.children.length/2,seen=false,over=false,rest=0,pos=0;
-  var step=function(){return r.children[1].offsetLeft-r.children[0].offsetLeft},go=function(i,how){r.scrollTo({left:i*step(),behavior:how})};
-  function move(d){pos=Math.round(r.scrollLeft/step());if(pos>=n&&d>0){pos-=n;go(pos,"instant")}if(pos<=0&&d<0){pos+=n;go(pos,"instant")}pos+=d;requestAnimationFrame(function(){go(pos,calm?"auto":"smooth")})}
+  var at=function(i){return r.children[i].offsetLeft-r.children[0].offsetLeft},go=function(i,how){r.scrollTo({left:at(i),behavior:how})};
+  var where=function(){var b=0;for(var i=1;i<r.children.length;i++)if(Math.abs(at(i)-r.scrollLeft)<Math.abs(at(b)-r.scrollLeft))b=i;return b};
+  function move(d){pos=where();if(pos>=n&&d>0){pos-=n;go(pos,"instant")}if(pos<=0&&d<0){pos+=n;go(pos,"instant")}pos+=d;requestAnimationFrame(function(){go(pos,calm?"auto":"smooth")})}
   var wait=function(ms){rest=Math.max(rest,performance.now()+ms)};
   $$(".arr",s).forEach(function(b){b.onclick=function(){wait(6000);move(+b.dataset.dir)}});
   s.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")over=true});s.addEventListener("pointerleave",function(){over=false});
