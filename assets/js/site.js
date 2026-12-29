@@ -34,7 +34,7 @@ F.addEventListener("cancel",function(e){e.preventDefault();shut(F)});F.addEventL
 
 /* menu and header */
 var sheet=$("#sheet"),burger=$(".burger"),head=$("header"),last=0,fly=null;
-function over(){var h=$(".hero,.plushero"),o=!!h&&h.getBoundingClientRect().bottom>50&&!sheet.classList.contains("on");head.classList.toggle("over",o);$("meta[name=theme-color]").content=D.documentElement.dataset.theme==="light"&&!o?"#F2F6FC":"#070B16"}
+function over(){var sn=$("#soon"),bh=sn?sn.offsetHeight:0,rs=D.documentElement.style;rs.setProperty("--bar",bh+"px");rs.setProperty("--tip",(sheet.classList.contains("on")?0:Math.max(0,bh-scrollY))+"px");var h=$(".hero,.plushero"),o=!!h&&h.getBoundingClientRect().bottom>50&&!sheet.classList.contains("on");head.classList.toggle("over",o);$("meta[name=theme-color]").content=D.documentElement.dataset.theme==="light"&&!o?"#F2F6FC":"#070B16"}
 function setSheet(o){sheet.classList.toggle("on",o);over();burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Menu");D.body.classList.toggle("locked",o||F.open)}
 burger.onclick=function(){setSheet(!sheet.classList.contains("on"))};
 addEventListener("scroll",function(){var y=scrollY,d=y-last;head.classList.toggle("solid",y>80);over();if(y<80)head.classList.remove("away");else if(Math.abs(d)>4)head.classList.toggle("away",d>0&&!sheet.classList.contains("on"));last=y;if(fly)fly()},{passive:true});
@@ -67,6 +67,12 @@ function forms(m){$$("form[data-form]",m).forEach(function(f){f.addEventListener
   var lines=[],done=$(".done",f),d=new FormData(f);var had={};d.forEach(function(v,k){if(!v)return;if(k in had)lines[had[k]]+=", "+v;else{had[k]=lines.length;lines.push(k+": "+v)}});
   if(FORMS){d.append("Form",f.dataset.form);done.textContent="Sending…";fetch(FORMS,{method:"POST",body:d,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;f.reset();done.textContent=f.dataset.done||"We got it. We will get back to you."},function(){throw 0}).catch(function(){done.textContent="It did not send. Email us at "+MAIL+"."});return}
   location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(f.dataset.form)+"&body="+encodeURIComponent(lines.join("\n"));done.textContent="Your email opened with your details. Press send to finish."})})}
+
+/* the bar above the hero counts down to the next episode */
+function soon(m){var b=$("#soon",m);on(window,"resize",over);if(!b)return;var at=Date.parse(b.dataset.at),p=function(n){return(n<10?"0":"")+n};
+  function tick(){var s=Math.floor((at-Date.now())/1000);if(!(s>0)){$(".clock",b).hidden=true;$(".any",b).hidden=false;b.classList.add("past");return}
+    var v={d:Math.floor(s/86400),h:Math.floor(s/3600)%24,m:Math.floor(s/60)%60,s:s%60};$$("[data-c]",b).forEach(function(x){var t=p(v[x.dataset.c]);if(x.textContent!==t)x.textContent=t})}
+  tick();every(tick,1000);$("a",b).onclick=function(e){var n=$("#notify",m);if(!n)return;e.preventDefault();n.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});setTimeout(function(){$("input",n).focus({preventScroll:true})},calm?0:900)}}
 
 /* long forms: one step at a time, and some questions show up only when an answer calls for them */
 function steps(m){$$("form.steps",m).forEach(function(f){var st=$$(".step",f),back=$("[data-back]",f),next=$("[data-next]",f),send=$("[data-send]",f),where=$(".where",f),at=0;
@@ -177,7 +183,7 @@ function opening(){if(calm||scrollY>10||location.hash.length>2)return;try{if(ses
 function mount(){var m=$("main");over();if(live)live.abort();live=new AbortController();timers.forEach(clearInterval);timers=[];
   if(file&&!B)$$("a[href]").forEach(function(a){var h=a.getAttribute("href"),p=h.split("#");if(/^\.\.?\//.test(h)&&/\/$/.test(p[0]))a.setAttribute("href",p[0]+"index.html"+(p[1]?"#"+p[1]:""))});
   var here=D.body.dataset.page;$$("nav a,.sheet a").forEach(function(a){if(a.dataset.p===here)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  forms(m);steps(m);rows(m);most($("#most",m));most($("#sponsors",m));filters(m);spots(m);plans(m);hero(m);plane(m);if($("#reel",m))opening();
+  forms(m);soon(m);steps(m);rows(m);most($("#most",m));most($("#sponsors",m));filters(m);spots(m);plans(m);hero(m);plane(m);if($("#reel",m))opening();
   var s=$("#stage",m);if(s&&s.dataset.id&&/#play$/.test(location.hash)&&hosted)play(s.dataset.id)}
 window.LT={mount:mount,close:function(){setSheet(false);if(F.open)F.close()}};
 if(!B)mount();

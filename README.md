@@ -18,4 +18,6 @@ Plain HTML, CSS and JavaScript. Nothing to install or build. Put the folder on a
 
 **Hero photos.** They are `assets/img/h_*.webp`. The names under them are in `data-cues` in `index.html`.
 
+**Next episode bar.** The day and time are in `NEXT` in the generator, and in `data-at` on `#soon` in `index.html`.
+
 **EL AL cabin.** A 3D render, 157 frames for desktop and 157 for phones, in `assets/img/walk1/`. Scrolling walks through them.

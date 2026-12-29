@@ -633,3 +633,16 @@ html:not([data-theme=light]) .rank .n{background-image:linear-gradient(#fff 10%,
 .steps textarea{min-height:130px}.steps textarea.short{min-height:84px}
 .move{display:flex;gap:10px;margin-top:8px}.move .btn{flex:1;min-height:58px;width:auto;margin:0}.move [data-back]{flex:0 0 34%}
 .steps .step:not([hidden]){display:grid;gap:18px}.steps .pick{margin:0!important}.steps .step>[data-if]:not([hidden]){display:block}
+/* next episode bar */
+header{top:var(--tip,0px)}
+.soon{background:var(--red);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;min-height:68px;padding:9px var(--pad)}
+.soon p{margin:0;font-size:1.05rem;line-height:1.3}.soon p>b{font-weight:760}.soon .slim{display:none}
+.clock{display:flex}.clock[hidden],.any[hidden]{display:none}.clock span{display:block;min-width:62px;text-align:center;font-size:.82rem;font-weight:560;line-height:1.2;position:relative}
+.clock b{display:block;font-size:1.6rem;font-weight:780;font-stretch:104%;letter-spacing:-.01em;line-height:1.05;font-variant-numeric:tabular-nums}
+.clock span+span::before{content:":";position:absolute;left:-3px;top:0;font-size:1.4rem;font-weight:700;line-height:1.05}
+.soon a{justify-self:end;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding:10px 0}.soon a:hover{text-decoration-color:transparent}.soon a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{height:min(calc(94svh - var(--bar,0px)),1080px)}
+@media(max-width:760px){.soon{grid-template-columns:auto 1fr auto;gap:8px;min-height:62px;padding:8px var(--pad)}.soon p{font-size:.86rem;line-height:1.25}.soon p>b{display:block;font-size:.98rem}.soon .wide{display:none}.soon .slim{display:inline}.clock{justify-content:center}.clock span{min-width:36px;font-size:.66rem}.clock b{font-size:1.15rem}.clock span+span::before{left:-2px;font-size:1rem}.soon a{font-size:.88rem;line-height:1.2;max-width:4.6em;text-align:right}.any{text-align:center}
+.hero{height:auto;min-height:calc(92svh - var(--bar,0px))}}
+.soon.past :is(.wide,.slim){display:none}
+@media(max-width:760px){.soon a{max-width:none;white-space:nowrap}}@media(max-width:350px){.soon{gap:4px}.clock span{min-width:30px;font-size:.6rem}.clock b{font-size:1rem}.soon p{font-size:.76rem}.soon p>b{font-size:.86rem}.soon a{font-size:.8rem}}
