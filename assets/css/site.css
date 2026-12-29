@@ -558,3 +558,4 @@ footer .soc{display:flex;gap:18px}
 .meta span+span::before{content:"•";margin-right:.45em}.meta:has(span+span){column-gap:.45em}
 @media(max-width:760px){.stage .len{right:12px;bottom:12px;font-size:.84rem;padding:4px 9px}.epinfo .meta{font-size:1rem}}
 @media(max-width:760px){.epinfo>div{min-width:0}.epinfo .acts .btn{flex:1 1 40%;padding-inline:10px}.epinfo .acts .btn-red{flex-basis:100%}}
+@media(max-width:760px){.rowsec:has(.guest) .head .arr{display:grid}}
