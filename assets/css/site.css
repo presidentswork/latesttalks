@@ -777,3 +777,4 @@ a[data-to]{cursor:pointer}
 
 .welcome .acts .btn{padding-inline:24px}
 @media(max-width:760px){.welcome .acts{display:grid;grid-template-columns:1fr 1fr}.welcome .acts .btn{padding-inline:8px;width:100%!important;min-width:0}}
+@media(max-width:374px){.welcome .acts{grid-template-columns:1fr}}
