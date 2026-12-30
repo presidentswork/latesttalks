@@ -808,3 +808,14 @@ a[data-to]{cursor:pointer}
 html[data-big]{font-size:112.5%}
 html[data-still] *,html[data-still] *::before,html[data-still] *::after{animation:none!important;transition:none!important}
 .xc:hover{background:var(--deck2)}.audio [data-sp]{display:grid;place-items:center;padding:0 10px}
+
+/* the headline names the person in the photo. The line under the name fills up until the next one */
+.hero h1.live{max-width:none}.live>span{display:block;max-width:9.4em}
+.live .who{display:inline-flex;align-items:center;position:relative;margin-top:.12em;font-size:var(--n,.7em);line-height:1.12;font-stretch:104%;padding-bottom:.16em;color:#fff;max-width:100%}
+.live .cam{width:1.24em;height:.76em;margin-right:.32em;flex:none;overflow:visible}
+.live .nm{position:relative;display:block;height:1.16em;overflow:hidden;clip-path:inset(0 -.1em);transition:width .7s cubic-bezier(.3,.9,.25,1);white-space:nowrap}.live .nm b{display:inline-block;font-weight:inherit;white-space:nowrap}.live .nm b.gone{position:absolute;left:0;top:0}.live .nm s{display:inline-block;text-decoration:none;will-change:transform}
+.live .ul{position:absolute;left:0;right:0;bottom:0;height:max(3px,.07em);border-radius:2px;background:#ffffff4d;overflow:hidden}.live .ul::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--f,0));transform-origin:0 0}
+@media(hover:hover){.live .who:hover .ul{background:#ffffff8c}}
+.hero .bars{position:absolute;right:var(--pad);bottom:clamp(44px,8.5vh,96px)}.hero .bars button{width:50px;height:50px;margin:0;border-radius:6px;background:rgba(120,146,196,.3)}.hero .bars button svg{width:17px;height:17px}
+@media(max-width:760px){.hero .bars{bottom:auto;top:calc(44svh - 58px);right:var(--pad)}.hero .bars button{width:44px;height:44px;background:#070B1699}}
+@media(max-width:760px){.hero h1.live{font-size:clamp(1.7rem,10.3vw,4.4rem)}.live>span{max-width:none}.live>span::first-line{white-space:nowrap}.live .who{margin-top:.18em}}
