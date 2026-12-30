@@ -128,15 +128,19 @@ function spots(m){var bs=$$("[data-spot]",m);if(!bs.length)return;var sel=$("[na
 function hero(m){var box=$("#reel",m);if(!box)return;var C=JSON.parse(box.dataset.cues),ph=$$(".ph",box),bars=$("#bars",m),HOLD=3800,MOVE=calm?0:950,held=calm,inn=true,cur=0,past=0,busy=false,then=performance.now(),dead=false;
   bars.innerHTML='<button id="hold" aria-label="'+(held?"Play":"Pause")+' photos">'+ico(held?"play":"pause")+"</button>";
   var who=$("#who",m),nm=$(".nm",who),ul=$(".ul",who),load=function(n){var i=$("img",ph[n]);if(!i.src)i.src=asset(i.dataset.src);return i};
-  /* the name lives in the headline, in the same size. On a phone the last name gets its own line, for every name, so the headline never jumps. */
-  var small=function(){return innerWidth<=760},was=null,word=function(t){var b=D.createElement("b"),p=t.split(" "),L=small()&&p.length>1?[p.slice(0,-1),p.slice(-1)]:[p];L.forEach(function(ws){var u=D.createElement("u");ws.forEach(function(w,k){if(k)u.appendChild(D.createTextNode("\u00a0"));w.split("").forEach(function(c){var s=D.createElement("s");s.textContent=c;u.appendChild(s)})});b.appendChild(u)});return b};
-  var fit=function(){if(was!==small()){was=small();nm.textContent="";nm.appendChild(word(C[cur].name))}nm.style.width=nm.lastElementChild.offsetWidth+"px"};
-  var name=function(d){var c=C[cur],old=nm.lastElementChild,b=word(c.name),x=d<0?-1:1;$$("b.gone",nm).forEach(function(o){o.remove()});nm.appendChild(b);nm.style.width=b.offsetWidth+"px";who.href=link(c.p);who.setAttribute("aria-label",c.name);
+  /* the name lives in the headline, in the same size. On a phone a name that fits stays on one line, and a longer one puts the last name under it.
+     The headline keeps the room of the longest one, so nothing under it moves. */
+  var small=function(){return innerWidth<=760},was=null,lines=function(L){var b=D.createElement("b");L.forEach(function(ws){var u=D.createElement("u");ws.forEach(function(w,k){if(k)u.appendChild(D.createTextNode("\u00a0"));w.split("").forEach(function(c){var s=D.createElement("s");s.textContent=c;u.appendChild(s)})});b.appendChild(u)});return b};
+  var size=function(b){b.style.cssText="position:absolute;visibility:hidden";nm.appendChild(b);var r=[b.offsetWidth,b.offsetHeight];b.remove();b.style.cssText="";return r};
+  var word=function(t){var p=t.split(" "),b=lines([p]);if(small()&&p.length>1&&size(b)[0]>who.parentNode.parentNode.clientWidth)b=lines([p.slice(0,-1),p.slice(-1)]);return b};
+  var box2=function(b){nm.style.width=b.offsetWidth+"px";nm.style.height=b.offsetHeight+"px"};
+  var fit=function(){if(was!==innerWidth){was=innerWidth;nm.textContent="";nm.appendChild(word(C[cur].name));var h=who.parentNode,top=0,one=nm.lastElementChild.offsetHeight;C.forEach(function(c){top=Math.max(top,size(word(c.name))[1])});nm.style.transition="none";box2(nm.lastElementChild);h.style.minHeight="";h.style.minHeight=h.offsetHeight-one+top+"px";void nm.offsetWidth;nm.style.transition=""}else box2(nm.lastElementChild)};
+  var name=function(d){var c=C[cur],old=nm.lastElementChild,b=word(c.name),x=d<0?-1:1;$$("b.gone",nm).forEach(function(o){o.remove()});nm.appendChild(b);box2(b);who.href=link(c.p);who.setAttribute("aria-label",c.name);
     if(calm){old.remove();return}old.classList.add("gone");var out=$$("s",old),n=$$("s",b),E="cubic-bezier(.3,.9,.25,1)";
     out.forEach(function(s,i){s.animate([{transform:"none"},{transform:"translateY("+-112*x+"%)"}],{duration:380,delay:i*13,easing:"cubic-bezier(.6,0,.8,.4)",fill:"forwards"})});
     n.forEach(function(s,i){s.animate([{transform:"translateY("+112*x+"%)"},{transform:"none"}],{duration:620,delay:250+i*24,easing:E,fill:"backwards"})});setTimeout(function(){old.remove()},420+out.length*13);
     $(".cam",who).animate([{transform:"none"},{transform:"scale(.72) rotate("+-9*x+"deg)",offset:.35},{transform:"none"}],{duration:800,easing:"cubic-bezier(.3,1.5,.5,1)"})};
-  fit();on(window,"resize",fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){if(!dead)fit()});
+  fit();on(window,"resize",fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){if(!dead){was=null;fit()}});
   function go(d){if(busy)return;var n=(cur+d+C.length)%C.length,a=ph[cur],b=ph[n],i=load(n);busy=true;
     var move=function(){if(dead)return;cur=n;past=0;name(d);load((n+1)%C.length);b.classList.add("on");
       var e={duration:MOVE,easing:"cubic-bezier(.7,0,.18,1)",fill:"both"},x=d*100;
