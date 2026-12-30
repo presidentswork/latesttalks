@@ -774,3 +774,6 @@ a[data-to]{cursor:pointer}
 @media(max-width:760px){.visit{width:100%}}
 /* a short hint sits under the name of the field */
 .fields label:not(.drop):not(.sw)>small,.fields legend>small{display:block;margin-top:3px;font-weight:450;line-height:1.35}
+
+.welcome .acts .btn{padding-inline:24px}
+@media(max-width:760px){.welcome .acts{display:grid;grid-template-columns:1fr 1fr}.welcome .acts .btn{padding-inline:8px;width:100%!important;min-width:0}}
