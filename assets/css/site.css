@@ -757,3 +757,12 @@ footer{flex-wrap:wrap}.fine2{flex:1 0 100%}
 [data-theme=light] .plushero .fields textarea{background-color:#070B16;color:#fff}
 .plushero .pick input:checked+span{background:#fff!important;border-color:#fff!important;color:#070B16!important}
 a[data-to]{cursor:pointer}
+
+/* video or audio: one bar in the middle. Save and Share sit under the main buttons */
+.epbar{justify-content:center}.epbar .mode2{display:grid;grid-template-columns:1fr 1fr;width:min(100%,360px);margin:0!important}.mode2 button{min-height:46px}
+.eptools{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.cmform{grid-template-columns:1fr}.cmform textarea{min-height:104px;display:block}.cmrow{display:flex;align-items:center;justify-content:space-between;gap:16px}.cmrow .btn{margin-left:auto;min-width:124px}
+@media(max-width:1020px){.eptools{justify-content:flex-start}}
+@media(max-width:760px){.epbar .mode2{width:100%}.eptools{display:grid;grid-template-columns:1fr 1fr}.eptools .tool{justify-content:center;min-height:50px}}
+.mode2 button{display:grid;place-items:center;text-align:center}
+.epcta .acts{margin:0}.eptools{margin-top:12px}

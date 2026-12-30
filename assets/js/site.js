@@ -275,10 +275,13 @@ D.addEventListener("click",function(e){var t=e.target.closest("[data-save],[data
   else if(d.ask)ask(d.ask,d.yes,function(){put("as","");go(t.getAttribute("data-go"))});
   else if("alloff"in d){$$(".sw input").forEach(function(c){c.checked=false});t.textContent="All off";t.disabled=true}
   else if("report"in d){var c=t.closest(".cm");c.classList.add("held");t.parentNode.innerHTML="<span class='need'>Thank you. We will take a look.</span>"}
-  else if("reply"in d){if(!me()){signin();return}var cm=t.closest(".cm");if($(":scope>.cmform",cm))return;t.parentNode.insertAdjacentHTML("afterend",'<form class="cmform" data-comment><textarea name="c" dir="auto" required aria-label="Your reply" placeholder="Your reply"></textarea><button class="btn btn-red">Reply</button></form>');$(".cmform textarea",cm).focus()}
+  else if("reply"in d){if(!me()){signin();return}var cm=t.closest(".cm");if($(":scope>.cmform",cm))return;t.parentNode.insertAdjacentHTML("afterend",'<form class="cmform" data-comment><textarea name="c" dir="auto" required aria-label="Your reply" placeholder="Your reply"></textarea><div class="cmrow"><button class="btn btn-red">Reply</button></div></form>');$(".cmform textarea",cm).focus()}
   else if("paid"in d){if(/join/.test(t.getAttribute("href"))){put("as","member");put("ship","member")}}},true);
 
-D.addEventListener("submit",function(e){var f=e.target,d=f.dataset;if(f.hasAttribute("data-comment")){e.preventDefault();if(!me()){signin();return}var li=D.createElement("li");li.className="cm";li.innerHTML='<div class="cmh"><b></b><span>Now</span></div><p dir="auto"></p>';$("b",li).textContent=get("me",{}).user||"your_name";$("p",li).textContent=f.c.value;var p=f.closest(".cm");if(p){var u=$(":scope>ul",p);if(!u){u=D.createElement("ul");p.appendChild(u)}u.appendChild(li);f.remove()}else{$(".cms").prepend(li);$(".nocm").hidden=true;f.reset()}return}
+/* on a phone Share opens the phone's own share menu; anywhere else it copies the link */
+D.addEventListener("click",function(e){var t=e.target.closest(".tool[data-share]");if(!t||!navigator.share||!matchMedia("(pointer:coarse)").matches)return;e.stopImmediatePropagation();e.preventDefault();
+  navigator.share({title:D.title,url:B?"https://latesttalks.vercel.app/"+B.path():location.href.split("#")[0]}).catch(function(){})},true);
+D.addEventListener("submit",function(e){var f=e.target,d=f.dataset;if(f.hasAttribute("data-comment")){e.preventDefault();if(!me()){put("draft",{p:D.title,c:f.c.value});signin();return}var li=D.createElement("li");li.className="cm";li.innerHTML='<div class="cmh"><b></b><span>Now</span></div><p dir="auto"></p>';$("b",li).textContent=get("me",{}).user||"your_name";$("p",li).textContent=f.c.value;var p=f.closest(".cm");if(p){var u=$(":scope>ul",p);if(!u){u=D.createElement("ul");p.appendChild(u)}u.appendChild(li);f.remove()}else{$(".cms").prepend(li);$(".nocm").hidden=true;f.reset()}return}
   if("signin"in d){e.preventDefault();if(/wrong/i.test(f.email.value)){var x=$(".err",f);x.textContent="That email or password is not right. Try again.";x.hidden=false;return}enter("in","account/");return}
   if("ok"in d){e.preventDefault();var o=$(".done",f);o.textContent=d.ok;if(f.name&&f.name.value&&f.username){put("me",{name:f.name.value,user:f.username.value,email:f.email.value})}return}
   if("pay"in d){e.preventDefault();if(d.pay==="join"&&!me()){put("return",{b:B?here():"",u:B?"":location.href.split("#")[0]});go("sign-up/");return}go(d.pay==="gift"?"gift/sent/":d.pay+"/pay/");return}
@@ -289,6 +292,7 @@ D.addEventListener("change",function(e){if(e.target.name==="as"){put("as",e.targ
 
 function mount(){var m=$("main");stopAll();when(m);unlock(m);ifs(m);saves(m);cut(m);photo(m);
   var w=$(".why",m);if(w&&get("why",0)){w.textContent="Sign in first, and we bring you right back.";w.hidden=false;put("why",0)}
+  var dr=get("draft",null),cf=$(".comments>.cmform",m);if(dr&&cf&&dr.p===D.title){cf.c.value=dr.c;put("draft",null)}
   $$("[name=as]",m).forEach(function(r){r.checked=r.value===me()})}
 var old=LT.mount;LT.mount=function(){old();mount()};
 /* the hash route keeps the page address; policy links only move down the page */
