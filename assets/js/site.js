@@ -285,6 +285,7 @@ D.addEventListener("submit",function(e){var f=e.target,d=f.dataset;if(f.hasAttri
   if("signin"in d){e.preventDefault();if(/wrong/i.test(f.email.value)){var x=$(".err",f);x.textContent="That email or password is not right. Try again.";x.hidden=false;return}enter("in","account/");return}
   if("ok"in d){e.preventDefault();var o=$(".done",f);o.textContent=d.ok;if(f.name&&f.name.value&&f.username){put("me",{name:f.name.value,user:f.username.value,email:f.email.value})}return}
   if("pay"in d){e.preventDefault();if(d.pay==="join"&&!me()){put("return",{b:B?here():"",u:B?"":location.href.split("#")[0]});go("sign-up/");return}go(d.pay==="gift"?"gift/sent/":d.pay+"/pay/");return}
+  if(d.form&&d.either){var ks=d.either.split(",");if(!ks.some(function(n){return $("[name='"+n+"']",f).value.trim()})){e.preventDefault();e.stopImmediatePropagation();$(".done",f).textContent="Go back to step 1 and leave a phone number or an email.";return}}
   if("to"in d){e.preventDefault();if(d.either){var k=d.either.split(",").map(function(n){return $("[name='"+n+"']",f)});if(!k.some(function(i){return i.value.trim()})){var er=$(".done",f);er.textContent="Go back to step 1 and leave a phone number or an email.";return}}
     if(d.to==="sign-up/code/")put("me",{name:f.elements.name.value,user:f.elements.username.value,email:f.elements.email.value});
     if("inOn"in d)enter(d.inOn||"in",d.to);else go(d.to)}},true);
