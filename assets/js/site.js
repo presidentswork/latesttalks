@@ -261,7 +261,7 @@ function photo(m){var d=$(".drop",m);if(!d)return;var i=$("input",d),im=$("img",
 
 D.addEventListener("click",function(e){var t=e.target.closest("[data-save],[data-mode],[data-preview],[data-chapter],[data-return],[data-in],[data-again],[data-out],[data-flip],[data-stripe],[data-cancel],[data-keep],[data-ask],[data-alloff],[data-reply],[data-report],[data-paid]");if(!t)return;var d=t.dataset;
   if(d.save){if(!me()){signin();return}var l=get("saved",[]),i=l.indexOf(d.save);if(i<0)l.unshift(d.save);else l.splice(i,1);put("saved",l);saves($("main"))}
-  else if(d.mode)audio(d.mode==="audio");
+  else if(d.mode){audio(d.mode==="audio");if(scrollY>120)scrollTo({top:0,behavior:"smooth"})}
   else if("preview"in d)preview();
   else if(d.chapter){var s=$("#stage"),n=secs(d.chapter);if($(".audio",s)){audio.at(n);scrollTo({top:0,behavior:"smooth"});return}if(hosted){s.innerHTML='<iframe title="'+esc(D.title)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/'+s.dataset.id+"?autoplay=1&rel=0&start="+n+'"></iframe>';scrollTo({top:0,behavior:"smooth"})}else window.open("https://www.youtube.com/watch?v="+s.dataset.id+"&t="+n+"s","_blank","noopener")}
   else if("return"in d)put("return",{b:B?here():"",u:B?"":location.href.split("#")[0]});
