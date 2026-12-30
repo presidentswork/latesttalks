@@ -127,13 +127,12 @@ function spots(m){var bs=$$("[data-spot]",m);if(!bs.length)return;var sel=$("[na
 /* the photos in the hero. A new one pushes in from the right every few seconds, and a finger can swipe them both ways. */
 function hero(m){var box=$("#reel",m);if(!box)return;var C=JSON.parse(box.dataset.cues),ph=$$(".ph",box),bars=$("#bars",m),HOLD=3800,MOVE=calm?0:950,held=calm,inn=true,cur=0,past=0,busy=false,then=performance.now(),dead=false;
   bars.innerHTML='<button id="hold" aria-label="'+(held?"Play":"Pause")+' photos">'+ico(held?"play":"pause")+"</button>";
-  var who=$("#who",m),nm=$(".nm",who),ul=$(".ul",who),h1=$("h1.live",m),load=function(n){var i=$("img",ph[n]);if(!i.src)i.src=asset(i.dataset.src);return i};
-  /* the name lives in the headline. One size fits every name, so the headline never jumps. */
-  var word=function(t){var b=D.createElement("b");t.split(" ").forEach(function(w,k){if(k)b.appendChild(D.createTextNode("\u00a0"));w.split("").forEach(function(c){var s=D.createElement("s");s.textContent=c;b.appendChild(s)})});return b};
-  var fit=function(){var g=D.createElement("b"),big=0;g.style.cssText="position:absolute;visibility:hidden;white-space:nowrap;font-size:100px";nm.appendChild(g);C.forEach(function(c){g.textContent=c.name;big=Math.max(big,g.offsetWidth)});g.remove();
-    var room=Math.min(h1.parentNode.parentNode.clientWidth-parseFloat(getComputedStyle(h1.parentNode.parentNode).paddingLeft)*2,innerWidth>1020?innerWidth*.56:1e4),base=parseFloat(getComputedStyle(h1).fontSize);h1.style.setProperty("--n",Math.min(base*.86,room/(big/100+1.62)).toFixed(1)+"px");nm.style.width=nm.lastElementChild.offsetWidth+"px"};
+  var who=$("#who",m),nm=$(".nm",who),ul=$(".ul",who),load=function(n){var i=$("img",ph[n]);if(!i.src)i.src=asset(i.dataset.src);return i};
+  /* the name lives in the headline, in the same size. On a phone the last name gets its own line, for every name, so the headline never jumps. */
+  var small=function(){return innerWidth<=760},was=null,word=function(t){var b=D.createElement("b"),p=t.split(" "),L=small()&&p.length>1?[p.slice(0,-1),p.slice(-1)]:[p];L.forEach(function(ws){var u=D.createElement("u");ws.forEach(function(w,k){if(k)u.appendChild(D.createTextNode("\u00a0"));w.split("").forEach(function(c){var s=D.createElement("s");s.textContent=c;u.appendChild(s)})});b.appendChild(u)});return b};
+  var fit=function(){if(was!==small()){was=small();nm.textContent="";nm.appendChild(word(C[cur].name))}nm.style.width=nm.lastElementChild.offsetWidth+"px"};
   var name=function(d){var c=C[cur],old=nm.lastElementChild,b=word(c.name),x=d<0?-1:1;$$("b.gone",nm).forEach(function(o){o.remove()});nm.appendChild(b);nm.style.width=b.offsetWidth+"px";who.href=link(c.p);who.setAttribute("aria-label",c.name);
-    if(calm){old.remove();return}old.classList.add("gone");var out=$$("s",old),n=$$("s",b),E="cubic-bezier(.3,.9,.25,1)";if(!out.length){old.replaceWith(old=word(old.textContent));old.classList.add("gone");out=$$("s",old)}
+    if(calm){old.remove();return}old.classList.add("gone");var out=$$("s",old),n=$$("s",b),E="cubic-bezier(.3,.9,.25,1)";
     out.forEach(function(s,i){s.animate([{transform:"none"},{transform:"translateY("+-112*x+"%)"}],{duration:380,delay:i*13,easing:"cubic-bezier(.6,0,.8,.4)",fill:"forwards"})});
     n.forEach(function(s,i){s.animate([{transform:"translateY("+112*x+"%)"},{transform:"none"}],{duration:620,delay:250+i*24,easing:E,fill:"backwards"})});setTimeout(function(){old.remove()},420+out.length*13);
     $(".cam",who).animate([{transform:"none"},{transform:"scale(.72) rotate("+-9*x+"deg)",offset:.35},{transform:"none"}],{duration:800,easing:"cubic-bezier(.3,1.5,.5,1)"})};
